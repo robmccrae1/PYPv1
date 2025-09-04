@@ -40,33 +40,6 @@
         .faq-item summary::-webkit-details-marker {
             display: none;
         }
-        /* Gemini Feature Styles */
-        .gemini-button {
-            @apply bg-ib-light-blue text-white font-bold py-2 px-4 rounded-lg hover:bg-ib-dark-blue transition-colors duration-300 inline-flex items-center gap-2;
-        }
-        .gemini-output {
-            @apply mt-4 bg-white p-4 rounded-lg border border-gray-200 text-gray-700;
-        }
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-radius: 50%;
-            border-top: 4px solid #003366; /* Using hex code directly as var() might not be ready */
-            width: 24px;
-            height: 24px;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        @keyframes pulse-grow {
-            50% {
-                transform: scale(1.05);
-            }
-        }
-        .animate-pulse-grow {
-            animation: pulse-grow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
     </style>
 </head>
 <body class="bg-gray-50">
@@ -193,17 +166,6 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- Gemini Feature: Personalized Learning Explorer -->
-                <div id="learning-explorer" class="mt-16 bg-ib-grey p-8 rounded-lg">
-                    <h4 class="text-2xl font-bold text-ib-dark-blue text-center mb-4">✨ Personalized Learning Explorer</h4>
-                    <p class="text-center text-gray-600 mb-6">Curious how these concepts apply to a specific topic? Enter a topic below to see examples!</p>
-                    <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-                        <input type="text" id="topic-input" placeholder="e.g., 'dinosaurs' or 'renewable energy'" class="flex-grow p-2 border border-gray-300 rounded-lg">
-                        <button id="explore-topic-btn" class="gemini-button justify-center">Explore Topic</button>
-                    </div>
-                    <div id="topic-output" class="gemini-output hidden"></div>
-                </div>
             </div>
         </section>
 
@@ -211,9 +173,51 @@
         <section id="pyp-in-action" class="py-16 px-4 bg-ib-grey">
             <div class="container mx-auto text-center">
                 <h3 class="text-4xl font-bold text-ib-dark-blue mb-4 text-center">PYP in Action</h3>
-                <p class="section-subtitle">See what inquiry-based learning looks like. Click the button to generate an example of a PYP project idea.</p>
-                <button id="generate-idea-btn" class="gemini-button text-lg py-3 px-6 shadow-lg hover:shadow-xl transition-transform duration-200 animate-pulse-grow">✨ Generate a Project Idea</button>
-                <div id="idea-output" class="gemini-output hidden max-w-4xl mx-auto text-left"></div>
+                <p class="section-subtitle">See what inquiry-based learning looks like with these examples of PYP project ideas.</p>
+                <div class="grid md:grid-cols-3 gap-8 text-left mt-8">
+                    <!-- Example 1 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold text-ib-dark-blue mb-3">The Journey of Our Food</h4>
+                        <p class="font-semibold text-gray-700">Central Idea:</p>
+                        <p class="mb-3 text-gray-600">Understanding the systems involved in food production helps us make responsible choices as consumers.</p>
+                        <p class="font-semibold text-gray-700">Lines of Inquiry:</p>
+                        <ul class="list-disc list-inside mb-3 text-gray-600">
+                            <li>Where our food comes from</li>
+                            <li>Environmental impact of food production</li>
+                            <li>Our responsibility to reduce food waste</li>
+                        </ul>
+                        <p class="font-semibold text-gray-700">Potential Action:</p>
+                        <p class="text-gray-600">Creating a school community garden or running a campaign to reduce food waste in the cafeteria.</p>
+                    </div>
+                     <!-- Example 2 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold text-ib-dark-blue mb-3">Stories That Shape Us</h4>
+                        <p class="font-semibold text-gray-700">Central Idea:</p>
+                        <p class="mb-3 text-gray-600">Stories and traditions reflect the values and perspectives of different cultures.</p>
+                        <p class="font-semibold text-gray-700">Lines of Inquiry:</p>
+                        <ul class="list-disc list-inside mb-3 text-gray-600">
+                            <li>How stories are passed through generations</li>
+                            <li>Common themes in myths and legends</li>
+                            <li>How we can share our own stories</li>
+                        </ul>
+                        <p class="font-semibold text-gray-700">Potential Action:</p>
+                        <p class="text-gray-600">Creating a digital or physical book of family stories from the school community to share.</p>
+                    </div>
+                     <!-- Example 3 -->
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold text-ib-dark-blue mb-3">Our Plastic Planet</h4>
+                        <p class="font-semibold text-gray-700">Central Idea:</p>
+                        <p class="mb-3 text-gray-600">Human actions have a significant impact on the environment, and we have a shared responsibility to protect it.</p>
+                        <p class="font-semibold text-gray-700">Lines of Inquiry:</p>
+                        <ul class="list-disc list-inside mb-3 text-gray-600">
+                            <li>The lifecycle of plastic products</li>
+                            <li>The effect of plastic pollution on wildlife</li>
+                            <li>Solutions for reducing and recycling plastic</li>
+                        </ul>
+                        <p class="font-semibold text-gray-700">Potential Action:</p>
+                        <p class="text-gray-600">Organizing a school-wide plastic cleanup day and creating art from the collected materials to raise awareness.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -242,27 +246,11 @@
                 <div class="space-y-4" id="faq-container">
                     <!-- FAQ items will be generated by JS -->
                 </div>
-                <div class="text-center mt-12">
-                    <p class="text-lg text-gray-700 mb-4">Have another question?</p>
-                    <button id="ask-ai-btn" class="gemini-button">✨ Ask our AI Assistant</button>
-                </div>
             </div>
         </section>
 
     </main>
     
-    <!-- AI Assistant Modal -->
-    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-lg shadow-2xl p-6 w-full max-w-lg relative">
-            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
-            <h4 class="text-2xl font-bold text-ib-dark-blue mb-4">PYP AI Assistant</h4>
-            <p class="text-gray-600 mb-4">Ask any question you have about the IB Primary Years Programme.</p>
-            <textarea id="ai-question-input" class="w-full p-2 border border-gray-300 rounded-lg h-24" placeholder="e.g., 'What is the role of the teacher in a PYP classroom?'"></textarea>
-            <button id="submit-ai-question-btn" class="gemini-button mt-4 w-full justify-center">Get Answer</button>
-            <div id="ai-answer-output" class="gemini-output hidden"></div>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="bg-ib-dark-blue text-white py-8">
         <div class="container mx-auto text-center">
@@ -272,60 +260,6 @@
     </footer>
 
     <script type="module">
-        // --- Gemini API Call Function ---
-        const API_KEY = ""; // Leave this empty, it will be handled by the environment
-        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
-
-        async function callGemini(prompt) {
-            const payload = {
-                contents: [{ parts: [{ text: prompt }] }],
-            };
-            try {
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!response.ok) {
-                    throw new Error(`API request failed with status ${response.status}`);
-                }
-                const data = await response.json();
-                if (data.candidates && data.candidates.length > 0) {
-                   return data.candidates[0].content.parts[0].text;
-                }
-                return "No response from AI.";
-            } catch (error) {
-                console.error("Gemini API call failed:", error);
-                return "Sorry, I couldn't get a response. Please try again.";
-            }
-        }
-        
-        // --- UI Helper Functions ---
-        function showLoader(button) {
-            button.disabled = true;
-            button.innerHTML = `<div class="loader"></div> Processing...`;
-        }
-
-        function hideLoader(button, originalText) {
-            button.disabled = false;
-            button.innerHTML = originalText;
-        }
-
-        function markdownToHtml(text) {
-            // Convert bold **text** to <strong>text</strong>
-            let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            // Convert italic *text* to <em>text</em>
-            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
-            // Convert bullet points * item to <li>item</li>
-            // First, wrap the entire list in <ul> tags
-            html = html.replace(/(\n\*.*)+/g, (list) => {
-                const items = list.trim().split('\n*').map(item => item.trim());
-                return '<ul>' + items.filter(i => i).map(item => `<li>${item}</li>`).join('') + '</ul>';
-            });
-            // Convert newlines to paragraphs
-            return html.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('');
-        }
-
         // --- Mobile Menu ---
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -334,15 +268,15 @@
         });
         document.querySelectorAll('#mobile-menu a, .nav-link').forEach(anchor => {
              anchor.addEventListener('click', (e) => {
-                 if (anchor.closest('#mobile-menu')) {
-                     mobileMenu.classList.add('hidden');
-                 }
-                 const href = anchor.getAttribute('href');
-                 if (href.startsWith('#')) {
-                     e.preventDefault();
-                     document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
-                 }
-             });
+                if (anchor.closest('#mobile-menu')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                const href = anchor.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
         });
 
         // --- Learner Profile ---
@@ -407,81 +341,7 @@
             });
             faqContainer.appendChild(details);
         });
-
-        // --- Gemini Feature: PYP in Action ---
-        const generateIdeaBtn = document.getElementById('generate-idea-btn');
-        const ideaOutput = document.getElementById('idea-output');
-        generateIdeaBtn.addEventListener('click', async () => {
-            const originalText = generateIdeaBtn.innerHTML;
-            showLoader(generateIdeaBtn);
-            const prompt = "Generate a creative, inquiry-based project idea for primary school students that fits within the IB PYP framework. The idea should be suitable for a unit of inquiry. Describe the central idea, lines of inquiry, and a potential culminating action. Format the response clearly with headings for each section.";
-            const response = await callGemini(prompt);
-            ideaOutput.innerHTML = markdownToHtml(response);
-            ideaOutput.classList.remove('hidden');
-            hideLoader(generateIdeaBtn, originalText);
-        });
-
-        // --- Gemini Feature: Personalized Learning Explorer ---
-        const exploreTopicBtn = document.getElementById('explore-topic-btn');
-        const topicInput = document.getElementById('topic-input');
-        const topicOutput = document.getElementById('topic-output');
-        exploreTopicBtn.addEventListener('click', async () => {
-            const topic = topicInput.value.trim();
-            if (!topic) {
-                topicOutput.innerHTML = '<p class="text-red-500">Please enter a topic.</p>';
-                topicOutput.classList.remove('hidden');
-                return;
-            }
-            const originalText = exploreTopicBtn.innerHTML;
-            showLoader(exploreTopicBtn);
-            const prompt = `For the topic "${topic}", explain how it could be explored through the IB PYP framework. Provide a potential central idea under the 'Who We Are' transdisciplinary theme, suggest two key concepts that could be explored (like 'form' and 'connection'), and list three specific Approaches to Learning (ATL) skills that would be developed.`;
-            const response = await callGemini(prompt);
-            topicOutput.innerHTML = markdownToHtml(response);
-            topicOutput.classList.remove('hidden');
-            hideLoader(exploreTopicBtn, originalText);
-        });
-
-        // --- Gemini Feature: AI Assistant Modal ---
-        const askAiBtn = document.getElementById('ask-ai-btn');
-        const aiModal = document.getElementById('ai-modal');
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        const submitAiQuestionBtn = document.getElementById('submit-ai-question-btn');
-        const aiQuestionInput = document.getElementById('ai-question-input');
-        const aiAnswerOutput = document.getElementById('ai-answer-output');
-
-        askAiBtn.addEventListener('click', () => {
-            aiModal.classList.remove('hidden');
-            aiModal.classList.add('flex');
-        });
-
-        closeModalBtn.addEventListener('click', () => {
-            aiModal.classList.add('hidden');
-            aiModal.classList.remove('flex');
-        });
-
-        submitAiQuestionBtn.addEventListener('click', async () => {
-            const question = aiQuestionInput.value.trim();
-            if (!question) {
-                aiAnswerOutput.innerHTML = '<p class="text-red-500">Please enter a question.</p>';
-                aiAnswerOutput.classList.remove('hidden');
-                return;
-            }
-            const originalText = submitAiQuestionBtn.innerHTML;
-            showLoader(submitAiQuestionBtn);
-            const prompt = `As an expert on the IB Primary Years Programme, answer the following question from a parent in a clear, friendly, and comprehensive way: "${question}"`;
-            const response = await callGemini(prompt);
-            aiAnswerOutput.innerHTML = markdownToHtml(response);
-            aiAnswerOutput.classList.remove('hidden');
-            hideLoader(submitAiQuestionBtn, originalText);
-        });
-        
-        // Close modal when clicking outside of it
-        aiModal.addEventListener('click', (e) => {
-            if (e.target === aiModal) {
-                aiModal.classList.add('hidden');
-                aiModal.classList.remove('flex');
-            }
-        });
     </script>
 </body>
 </html>
+
