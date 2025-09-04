@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the IB Primary Years Programme (PYP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ib-dark-blue': '#003366',
+                        'ib-light-blue': '#0099cc',
+                        'ib-yellow': '#ffcc00',
+                        'ib-green': '#669900',
+                        'ib-red': '#cc3333',
+                        'ib-grey': '#f0f0f0',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section-subtitle {
+            @apply text-lg md:text-xl text-gray-600 mb-8 text-center max-w-3xl mx-auto;
+        }
+        .card {
+            @apply bg-white rounded-xl shadow-lg p-6 transition-transform duration-300 hover:scale-105;
+        }
+        .nav-link {
+             @apply text-white hover:text-ib-yellow transition-colors duration-300;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        /* Gemini Feature Styles */
+        .gemini-button {
+            @apply bg-ib-light-blue text-white font-bold py-2 px-4 rounded-lg hover:bg-ib-dark-blue transition-colors duration-300 inline-flex items-center gap-2;
+        }
+        .gemini-output {
+            @apply mt-4 bg-white p-4 rounded-lg border border-gray-200 text-gray-700;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #003366; /* Using hex code directly as var() might not be ready */
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse-grow {
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        .animate-pulse-grow {
+            animation: pulse-grow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-ib-dark-blue text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">IB PYP Portal</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#what-is-pyp" class="nav-link">What is PYP?</a>
+                <a href="#learner-profile" class="nav-link">Learner Profile</a>
+                <a href="#how-we-learn" class="nav-link">How We Learn</a>
+                <a href="#pyp-in-action" class="nav-link">PYP in Action</a>
+                <a href="#exhibition" class="nav-link">Exhibition</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4">
+            <a href="#what-is-pyp" class="block py-2 px-4 text-sm nav-link">What is PYP?</a>
+            <a href="#learner-profile" class="block py-2 px-4 text-sm nav-link">Learner Profile</a>
+            <a href="#how-we-learn" class="block py-2 px-4 text-sm nav-link">How We Learn</a>
+            <a href="#pyp-in-action" class="block py-2 px-4 text-sm nav-link">PYP in Action</a>
+            <a href="#exhibition" class="block py-2 px-4 text-sm nav-link">Exhibition</a>
+            <a href="#faq" class="block py-2 px-4 text-sm nav-link">FAQ</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-ib-light-blue text-white text-center py-20 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">Welcome to the IB Primary Years Programme</h2>
+                <p class="text-xl md:text-2xl opacity-90">Nurturing curious, knowledgeable, and caring young people.</p>
+            </div>
+        </section>
+
+        <!-- What is the PYP? -->
+        <section id="what-is-pyp" class="py-16 px-4">
+            <div class="container mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-ib-dark-blue mb-4 text-center">What is the PYP?</h3>
+                <p class="section-subtitle">The Primary Years Programme (PYP) is a student-centered, inquiry-based curriculum framework for children aged 3-12. It's about more than just academics; it's about developing the whole child.</p>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="card">
+                        <div class="bg-ib-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-ib-dark-blue mb-2">Inquiry-Based</h4>
+                        <p class="text-gray-600">Students are encouraged to ask questions, explore their own interests, and take ownership of their learning.</p>
+                    </div>
+                    <div class="card">
+                        <div class="bg-ib-yellow text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h1a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.938 6.128a9 9 0 118.124 0M12 21a9 9 0 000-18" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-ib-dark-blue mb-2">Globally Minded</h4>
+                        <p class="text-gray-600">The curriculum connects learning to global issues, fostering international-mindedness and cultural understanding.</p>
+                    </div>
+                    <div class="card">
+                        <div class="bg-ib-red text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A10.99 10.99 0 0012 12.83a10.99 10.99 0 00-3-5.197m0 0A10.99 10.99 0 0012 12.83a10.99 10.99 0 003-5.197m-3 5.197h3" /></svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-ib-dark-blue mb-2">Action-Oriented</h4>
+                        <p class="text-gray-600">Learning leads to action. Students are empowered to apply what they've learned to make a positive impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Learner Profile -->
+        <section id="learner-profile" class="py-16 px-4 bg-ib-grey">
+            <div class="container mx-auto">
+                <h3 class="text-4xl font-bold text-ib-dark-blue mb-4 text-center">The IB Learner Profile</h3>
+                <p class="section-subtitle">The heart of the PYP is the Learner Profile, a set of ten attributes that we aim to develop in every student. These are the qualities of internationally minded people.</p>
+                <div id="learner-profile-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Learner Profile attributes will be dynamically generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Learn -->
+        <section id="how-we-learn" class="py-16 px-4">
+            <div class="container mx-auto">
+                <h3 class="text-3xl md:text-4xl font-bold text-ib-dark-blue mb-4 text-center">How We Learn: The Core Elements</h3>
+                <p class="section-subtitle">The PYP framework is built upon several key elements that shape the learning experience and ensure a holistic, engaging education.</p>
+                
+                <div class="space-y-12">
+                    <!-- Transdisciplinary Themes -->
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2">
+                            <h4 class="text-2xl font-bold text-ib-light-blue mb-3">1. Transdisciplinary Themes</h4>
+                            <p class="text-gray-700 mb-4">Instead of studying subjects in isolation, learning is organized around six universal themes. These themes transcend traditional subject boundaries and help students see the connections between different areas of knowledge.</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>Who we are</li>
+                                <li>Where we are in place and time</li>
+                                <li>How we express ourselves</li>
+                                <li>How the world works</li>
+                                <li>How we organize ourselves</li>
+                                <li>Sharing the planet</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                             <img src="https://placehold.co/600x400/0099cc/FFFFFF?text=Themes" alt="Transdisciplinary Themes" class="rounded-lg shadow-md w-full h-auto object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Approaches to Learning (ATL) -->
+                     <div class="flex flex-col md:flex-row-reverse items-center gap-8">
+                        <div class="md:w-1/2">
+                            <h4 class="text-2xl font-bold text-ib-green mb-3">2. Approaches to Learning (ATL)</h4>
+                            <p class="text-gray-700 mb-4">These are the essential skills that students develop and apply across the curriculum. They are the 'how' of learning and are crucial for success both in and out of school.</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li><strong>Thinking Skills:</strong> Critical thinking, creativity, analysis.</li>
+                                <li><strong>Research Skills:</strong> Formulating questions, observing, planning.</li>
+                                <li><strong>Communication Skills:</strong> Listening, speaking, reading, writing.</li>
+                                <li><strong>Social Skills:</strong> Cooperating, resolving conflict, group decision-making.</li>
+                                <li><strong>Self-Management Skills:</strong> Organization, time management, reflection.</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="https://placehold.co/600x400/669900/FFFFFF?text=Skills" alt="Approaches to Learning" class="rounded-lg shadow-md w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gemini Feature: Personalized Learning Explorer -->
+                <div id="learning-explorer" class="mt-16 bg-ib-grey p-8 rounded-lg">
+                    <h4 class="text-2xl font-bold text-ib-dark-blue text-center mb-4">✨ Personalized Learning Explorer</h4>
+                    <p class="text-center text-gray-600 mb-6">Curious how these concepts apply to a specific topic? Enter a topic below to see examples!</p>
+                    <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                        <input type="text" id="topic-input" placeholder="e.g., 'dinosaurs' or 'renewable energy'" class="flex-grow p-2 border border-gray-300 rounded-lg">
+                        <button id="explore-topic-btn" class="gemini-button justify-center">Explore Topic</button>
+                    </div>
+                    <div id="topic-output" class="gemini-output hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PYP in Action -->
+        <section id="pyp-in-action" class="py-16 px-4 bg-ib-grey">
+            <div class="container mx-auto text-center">
+                <h3 class="text-4xl font-bold text-ib-dark-blue mb-4 text-center">PYP in Action</h3>
+                <p class="section-subtitle">See what inquiry-based learning looks like. Click the button to generate an example of a PYP project idea.</p>
+                <button id="generate-idea-btn" class="gemini-button text-lg py-3 px-6 shadow-lg hover:shadow-xl transition-transform duration-200 animate-pulse-grow">✨ Generate a Project Idea</button>
+                <div id="idea-output" class="gemini-output hidden max-w-4xl mx-auto text-left"></div>
+            </div>
+        </section>
+
+        <!-- The PYP Exhibition -->
+        <section id="exhibition" class="py-16 px-4">
+            <div class="container mx-auto text-center">
+                <h3 class="text-4xl font-bold text-ib-dark-blue mb-4 text-center">The PYP Exhibition</h3>
+                <p class="section-subtitle">In their final year of the PYP, students participate in the Exhibition, a significant milestone where they showcase their learning and development.</p>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-xl text-left">
+                    <p class="text-gray-700 mb-4">The Exhibition is an in-depth, collaborative inquiry project where students investigate a real-world issue or topic of their own choosing. It involves:</p>
+                    <ul class="list-decimal list-inside space-y-3 text-gray-600">
+                        <li><strong>Student Agency:</strong> Students have voice, choice, and ownership over their project, from selecting the topic to deciding how to present their findings.</li>
+                        <li><strong>Collaboration:</strong> They work together in small groups, developing crucial social and teamwork skills.</li>
+                        <li><strong>In-depth Research:</strong> Students apply all the ATL skills they have learned to conduct research, gather information, and synthesize their findings.</li>
+                        <li><strong>Taking Action:</strong> The project culminates in a meaningful action that arises from their learning.</li>
+                        <li><strong>Community Celebration:</strong> Students share their work with the entire school community, celebrating their journey as PYP learners.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 px-4">
+            <div class="container mx-auto max-w-4xl">
+                <h3 class="text-3xl md:text-4xl font-bold text-ib-dark-blue mb-4 text-center">Frequently Asked Questions</h3>
+                <div class="space-y-4" id="faq-container">
+                    <!-- FAQ items will be generated by JS -->
+                </div>
+                <div class="text-center mt-12">
+                    <p class="text-lg text-gray-700 mb-4">Have another question?</p>
+                    <button id="ask-ai-btn" class="gemini-button">✨ Ask our AI Assistant</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- AI Assistant Modal -->
+    <div id="ai-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-2xl p-6 w-full max-w-lg relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
+            <h4 class="text-2xl font-bold text-ib-dark-blue mb-4">PYP AI Assistant</h4>
+            <p class="text-gray-600 mb-4">Ask any question you have about the IB Primary Years Programme.</p>
+            <textarea id="ai-question-input" class="w-full p-2 border border-gray-300 rounded-lg h-24" placeholder="e.g., 'What is the role of the teacher in a PYP classroom?'"></textarea>
+            <button id="submit-ai-question-btn" class="gemini-button mt-4 w-full justify-center">Get Answer</button>
+            <div id="ai-answer-output" class="gemini-output hidden"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-ib-dark-blue text-white py-8">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 Your School Name. All Rights Reserved.</p>
+            <p class="text-sm opacity-80 mt-2">The International Baccalaureate® (IB) is a non-profit educational foundation. For more information, visit the official <a href="https://www.ibo.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-ib-yellow">IB website</a>.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- Gemini API Call Function ---
+        const API_KEY = ""; // Leave this empty, it will be handled by the environment
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+        async function callGemini(prompt) {
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+            };
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                const data = await response.json();
+                if (data.candidates && data.candidates.length > 0) {
+                   return data.candidates[0].content.parts[0].text;
+                }
+                return "No response from AI.";
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                return "Sorry, I couldn't get a response. Please try again.";
+            }
+        }
+        
+        // --- UI Helper Functions ---
+        function showLoader(button) {
+            button.disabled = true;
+            button.innerHTML = `<div class="loader"></div> Processing...`;
+        }
+
+        function hideLoader(button, originalText) {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+
+        function markdownToHtml(text) {
+            // Convert bold **text** to <strong>text</strong>
+            let html = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Convert italic *text* to <em>text</em>
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Convert bullet points * item to <li>item</li>
+            // First, wrap the entire list in <ul> tags
+            html = html.replace(/(\n\*.*)+/g, (list) => {
+                const items = list.trim().split('\n*').map(item => item.trim());
+                return '<ul>' + items.filter(i => i).map(item => `<li>${item}</li>`).join('') + '</ul>';
+            });
+            // Convert newlines to paragraphs
+            return html.split('\n').map(p => p.trim() ? `<p>${p}</p>` : '').join('');
+        }
+
+        // --- Mobile Menu ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a, .nav-link').forEach(anchor => {
+             anchor.addEventListener('click', (e) => {
+                 if (anchor.closest('#mobile-menu')) {
+                     mobileMenu.classList.add('hidden');
+                 }
+                 const href = anchor.getAttribute('href');
+                 if (href.startsWith('#')) {
+                     e.preventDefault();
+                     document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                 }
+             });
+        });
+
+        // --- Learner Profile ---
+        const learnerProfileAttributes = [
+            { name: 'Inquirers', description: 'We nurture our curiosity, developing skills for inquiry and research.' },
+            { name: 'Knowledgeable', description: 'We develop and use conceptual understanding, exploring knowledge across a range of disciplines.' },
+            { name: 'Thinkers', description: 'We use critical and creative thinking skills to analyse and take responsible action on complex problems.' },
+            { name: 'Communicators', description: 'We express ourselves confidently and creatively in more than one language and in many ways.' },
+            { name: 'Principled', description: 'We act with integrity and honesty, with a strong sense of fairness and justice.' },
+            { name: 'Open-Minded', description: 'We critically appreciate our own cultures and personal histories, and are open to the perspectives of others.' },
+            { name: 'Caring', description: 'We show empathy, compassion and respect. We have a commitment to service.' },
+            { name: 'Risk-Takers', description: 'We approach uncertainty with forethought and determination; we work independently and cooperatively.' },
+            { name: 'Balanced', description: 'We understand the importance of balancing different aspects of our lives—intellectual, physical, and emotional.' },
+            { name: 'Reflective', description: 'We thoughtfully consider the world and our own ideas and experience.' }
+        ];
+        const learnerProfileGrid = document.getElementById('learner-profile-grid');
+        learnerProfileAttributes.forEach(attr => {
+            const card = document.createElement('div');
+            card.className = 'group bg-white rounded-lg shadow-md p-4 text-center cursor-pointer transition-all duration-300 hover:bg-ib-dark-blue hover:scale-105';
+            card.innerHTML = `<h4 class="font-bold text-lg text-ib-dark-blue group-hover:text-white">${attr.name}</h4><p class="text-sm text-gray-600 mt-2 group-hover:text-white hidden md:block">${attr.description}</p>`;
+            learnerProfileGrid.appendChild(card);
+        });
+
+        // --- Static FAQ ---
+        const faqs = [
+            {
+                q: 'How is the PYP different from a traditional curriculum?',
+                a: 'The PYP is a framework, not a set curriculum. It focuses on developing the whole child as an inquirer, both in the classroom and in the world outside. It emphasizes inquiry-based learning and international-mindedness, whereas traditional curricula are often more content-focused and teacher-led.'
+            },
+            {
+                q: 'What is the role of assessment in the PYP?',
+                a: 'Assessment is ongoing and varied. It is used to inform teaching and learning, not just to assign grades. Teachers use observations, portfolios, student self-assessments, and formal assessments to understand student progress and provide feedback.'
+            },
+            {
+                q: 'How does the PYP handle subjects like math and language?',
+                a: 'While the PYP is transdisciplinary, it still values deep understanding in traditional subjects. These subjects are taught both as stand-alone disciplines and integrated into the Units of Inquiry, ensuring students develop strong foundational skills in context.'
+            },
+            {
+                q: 'How can parents get involved?',
+                a: 'Parents are key partners in the PYP. You can get involved by talking to your child about their inquiries, attending school events, volunteering in the classroom, and supporting the development of the Learner Profile attributes at home.'
+            }
+        ];
+        const faqContainer = document.getElementById('faq-container');
+        faqs.forEach(faq => {
+            const details = document.createElement('details');
+            details.className = 'faq-item bg-white p-4 rounded-lg shadow-sm cursor-pointer';
+            details.innerHTML = `
+                <summary class="flex justify-between items-center font-semibold text-ib-dark-blue">
+                    ${faq.q}
+                    <svg class="w-5 h-5 transition-transform transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </summary>
+                <p class="mt-2 text-gray-600">${faq.a}</p>
+            `;
+            details.addEventListener('toggle', (e) => {
+                const summary = e.target.querySelector('summary');
+                const icon = summary.querySelector('svg');
+                if (e.target.open) {
+                    icon.classList.add('rotate-180');
+                } else {
+                    icon.classList.remove('rotate-180');
+                }
+            });
+            faqContainer.appendChild(details);
+        });
+
+        // --- Gemini Feature: PYP in Action ---
+        const generateIdeaBtn = document.getElementById('generate-idea-btn');
+        const ideaOutput = document.getElementById('idea-output');
+        generateIdeaBtn.addEventListener('click', async () => {
+            const originalText = generateIdeaBtn.innerHTML;
+            showLoader(generateIdeaBtn);
+            const prompt = "Generate a creative, inquiry-based project idea for primary school students that fits within the IB PYP framework. The idea should be suitable for a unit of inquiry. Describe the central idea, lines of inquiry, and a potential culminating action. Format the response clearly with headings for each section.";
+            const response = await callGemini(prompt);
+            ideaOutput.innerHTML = markdownToHtml(response);
+            ideaOutput.classList.remove('hidden');
+            hideLoader(generateIdeaBtn, originalText);
+        });
+
+        // --- Gemini Feature: Personalized Learning Explorer ---
+        const exploreTopicBtn = document.getElementById('explore-topic-btn');
+        const topicInput = document.getElementById('topic-input');
+        const topicOutput = document.getElementById('topic-output');
+        exploreTopicBtn.addEventListener('click', async () => {
+            const topic = topicInput.value.trim();
+            if (!topic) {
+                topicOutput.innerHTML = '<p class="text-red-500">Please enter a topic.</p>';
+                topicOutput.classList.remove('hidden');
+                return;
+            }
+            const originalText = exploreTopicBtn.innerHTML;
+            showLoader(exploreTopicBtn);
+            const prompt = `For the topic "${topic}", explain how it could be explored through the IB PYP framework. Provide a potential central idea under the 'Who We Are' transdisciplinary theme, suggest two key concepts that could be explored (like 'form' and 'connection'), and list three specific Approaches to Learning (ATL) skills that would be developed.`;
+            const response = await callGemini(prompt);
+            topicOutput.innerHTML = markdownToHtml(response);
+            topicOutput.classList.remove('hidden');
+            hideLoader(exploreTopicBtn, originalText);
+        });
+
+        // --- Gemini Feature: AI Assistant Modal ---
+        const askAiBtn = document.getElementById('ask-ai-btn');
+        const aiModal = document.getElementById('ai-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const submitAiQuestionBtn = document.getElementById('submit-ai-question-btn');
+        const aiQuestionInput = document.getElementById('ai-question-input');
+        const aiAnswerOutput = document.getElementById('ai-answer-output');
+
+        askAiBtn.addEventListener('click', () => {
+            aiModal.classList.remove('hidden');
+            aiModal.classList.add('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            aiModal.classList.add('hidden');
+            aiModal.classList.remove('flex');
+        });
+
+        submitAiQuestionBtn.addEventListener('click', async () => {
+            const question = aiQuestionInput.value.trim();
+            if (!question) {
+                aiAnswerOutput.innerHTML = '<p class="text-red-500">Please enter a question.</p>';
+                aiAnswerOutput.classList.remove('hidden');
+                return;
+            }
+            const originalText = submitAiQuestionBtn.innerHTML;
+            showLoader(submitAiQuestionBtn);
+            const prompt = `As an expert on the IB Primary Years Programme, answer the following question from a parent in a clear, friendly, and comprehensive way: "${question}"`;
+            const response = await callGemini(prompt);
+            aiAnswerOutput.innerHTML = markdownToHtml(response);
+            aiAnswerOutput.classList.remove('hidden');
+            hideLoader(submitAiQuestionBtn, originalText);
+        });
+        
+        // Close modal when clicking outside of it
+        aiModal.addEventListener('click', (e) => {
+            if (e.target === aiModal) {
+                aiModal.classList.add('hidden');
+                aiModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
